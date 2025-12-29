@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year</title>
+    <style>
+        :root {
+            --dark-blue: #051622;
+            --bright-blue: #1ba098;
+            --accent-red: #e63946;
+            --soft-white: #f1faee;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--dark-blue);
+            color: var(--soft-white);
+            font-family: 'Segoe UI', Arial, sans-
+
+serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+
+            z-index: 1;
+            max-width: 500px;
+            width: 90%;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step { display: none; animation: fadeIn 0.6s ease; }
+        .step.active { display: flex; flex-direction: column; align-items: center; }
+
+        h2 { color: var(--accent-red); margin-bottom: 20px; line-height: 1.4; }
+
+        p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--bright-blue);
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .btn:not(:disabled):hover { transform: scale(1.05); background-color: #ff4d5a; }
+
+        #gift-btn { background-color: var(--bright-blue); margin-top: 15px; }
+
+        #photo-display {
+	    display: none;
+   	    position: fixed;
+ 	    top: 50%;
+	    left: 50%;
+ 	    transform: translate(-50%, -50%);
+	    max-width: 90vw;
+ 	    max-height: 80vh;
+	    z-index: 1000;
+	    border: 5px solid white;
+	    border-radius: 15px;
+	    box-shadow: 0 0 100px rgba(0,0,0,0.8);
+  	    cursor: pointer; /* So they know they can click to close */
+	}
+
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<canvas id="snow-canvas"></canvas>
+
+<div class="container">
+    <div class="step active" id="step0">
+        <h2>A Moment to catch</h2>
+        <p>Hello Rehema, as we end this year, I want you to open up to me about something... Just be honest</p>
+        <button type="button" class="btn" onclick="nextStep(0)">Begin →</button>
+
+    </div>
+
+    <form id="reflectionForm" action="https://formspree.io/f/mzdbarnl" method="POST">
+        
+        <div class="step" id="step1">
+            <p>1. If you had to summarize your year in just three words, what would they be?</p>
+            <textarea name="Question 1" oninput="checkInput(1)"></textarea>
+            <button type="button" class="btn" id="btn1" disabled onclick="nextStep(1)">Next →</button>
+        </div>
+
+        <div class="step" id="step2">
+            <p>2. What's one thing that you learned about yourself this year that 
+
+surprised you?</p>
+            <textarea name="Question 2" oninput="checkInput(2)"></textarea>
+            <button type="button" class="btn" id="btn2" disabled onclick="nextStep(2)">Next →</button>
+        </div>
+
+        <div class="step" id="step3">
+            <p>3. Write anything that I did that made you happy or smile.</p>
+            <textarea name="Question 3" oninput="checkInput(3)"></textarea>
+            <button type="button" class="btn" id="btn3" disabled onclick="nextStep(3)">Next →</button>
+        </div>
+
+        <div class="step" id="step4">
+            <p>4. Write anything that I did that made you angry, upset or unhappy.</p>
+
+            <textarea name="Question 4" oninput="checkInput(4)"></textarea>
+            <button type="button" class="btn" id="btn4" disabled onclick="nextStep(4)">Next →</button>
+        </div>
+
+        <div class="step" id="step5">
+            <p>5. Write something about you that you want me to know before the year ends and I didn't know it before.</p>
+            <textarea name="Question 5" oninput="checkInput(5)"></textarea>
+            <button type="button" class="btn" id="btn5" disabled onclick="nextStep(5)">Next →</button>
+        </div>
+
+        <div class="step" id="step6">
+            <p>6. Write anything you want me 
+
+to do for you in the upcoming year.</p>
+            <textarea name="Question 6" oninput="checkInput(6)"></textarea>
+            <button type="button" class="btn" id="btn6" disabled onclick="nextStep(6)">Next →</button>
+        </div>
+
+        <div class="step" id="step7">
+            <p>7. What's one thing you wish we talked about more often?</p>
+            <textarea name="Question 7" oninput="checkInput(7)"></textarea>
+            <button type="button" class="btn" id="btn7" disabled onclick="nextStep(7)">Next →</button>
+        </div>
+
+        <div class="step" id="step8">
+            <p>8. What are you most excited about for your own personal life in the 
+
+coming year?</p>
+            <textarea name="Question 8" oninput="checkInput(8)"></textarea>
+            <button type="submit" class="btn" id="btn8" disabled>Thanks for responding honestly ✨. Press to finish</button>
+        </div>
+    </form>
+
+    <div class="step" id="congrats">
+        <h2>Happy New Year! 🎆</h2>
+        <p>Thanks Rehema for sharing with me, I value everything you've shared. I hope everything will fall into place</p>
+        <button class="btn" id="gift-btn" onclick="showGift()">Open Your Gift 🎁</button>
+        <img id="photo-display" src="image1.jpg" alt="Gift">
+    </div>
+
+</div>
+
+<script>
+    // Navigation
+    function nextStep(current) {
+        document.getElementById(`step${current}`).classList.remove('active');
+        document.getElementById(`step${current + 1}`).classList.add('active');
+    }
+
+    // Validation: Enable button only if textarea has text
+    function checkInput(stepNum) {
+        const textarea = document.querySelector(`#step${stepNum} textarea`);
+        const btn = document.getElementById(`btn${stepNum}`);
+        btn.disabled = 
+
+textarea.value.trim().length === 0;
+    }
+
+    // Formspree AJAX Submission
+    const form = document.getElementById("reflectionForm");
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("btn8");
+        btn.innerText = "Sending...";
+        const data = new FormData(form);
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+
+            document.getElementById('step8').classList.remove('active');
+            document.getElementById('congrats').classList.add('active');
+        }
+    };
+
+    function showGift() { 
+    document.getElementById('photo-display').style.display = 'block';
+    }
+
+    // Optional: Add this so clicking the photo hides it again
+    document.getElementById('photo-display').onclick = function() {
+    	this.style.display = 'none';
+    };
+
+
+    // Snow Animation
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+    window.onresize = resize; resize();
+
+    class Flake {
+        constructor() { this.reset(); this.y = Math.random() * canvas.height; }
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = -10;
+            this.size = Math.random() * 3 + 1;
+            this.speed = Math.random() * 1 + 0.5;
+        }
+        update() {
+            this.y += this.speed;
+            if (this.y > canvas.height) this.reset();
+        }
+        draw() {
+            ctx.fillStyle = "white";
+            ctx.beginPath();
+
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+            ctx.fill();
+        }
+    }
+    for(let i=0; i<80; i++) flakes.push(new Flake());
+    function animate() {
+        ctx.clearRect(0,0,canvas.width, canvas.height);
+        flakes.forEach(f => { f.update(); f.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+</body>
+</html>
